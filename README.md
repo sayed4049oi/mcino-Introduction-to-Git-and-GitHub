@@ -13,6 +13,8 @@ SI = (P * R * T) / 100
 - `T` is the time period in years.
 - `SI` is the simple interest earned or owed.
 
+The calculator accepts non-negative whole-number and decimal inputs.
+
 ## Example usage
 
 Run the calculator and enter the principal, rate, and time when prompted:
