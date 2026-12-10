@@ -1,26 +1,22 @@
-#!/bin/bash
-# This script calculates simple interest given principal, annual rate of interest and time period in years.
-# Do not use this in production. Sample purpose only.
+#!/usr/bin/env bash
 
-# Author: Upkar Lidder (IBM)
-# Addtional Authors:
-# <your Github username>
+set -euo pipefail
 
-# Input:
-# p, principal amount
-# t, time period in years
-# r, annual rate of interest
+read -r -p "Enter the principal: " principal
+read -r -p "Enter rate of interest per year: " rate
+read -r -p "Enter time period in years: " time
 
-# Output:
-# simple interest = p*t*r
+if ! interest=$(awk -v p="$principal" -v r="$rate" -v t="$time" '
+  BEGIN {
+    number = "^[0-9]+([.][0-9]+)?$"
+    if (p !~ number || r !~ number || t !~ number) {
+      exit 1
+    }
+    printf "%.2f", (p * r * t) / 100
+  }
+'); then
+  printf 'Error: principal, rate, and time must be non-negative numbers.\n' >&2
+  exit 1
+fi
 
-echo "Enter the principal:"
-read p
-echo "Enter rate of interest per year:"
-read r
-echo "Enter time period in years:"
-read t
-
-s=$(expr $p \* $t \* $r / 100)
-echo "The simple interest is: "
-echo $s
+printf 'The simple interest is: %s\n' "$interest"
